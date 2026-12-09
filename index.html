@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[포트폴리오 데모] 비앤씨마켓 크리스마스 크림치즈 선착순 쿠폰 프로모션</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+        }
+        /* 포트폴리오 상단 안내 바 (면접관 테스트용 컨트롤) */
+        .portfolio-demo-bar {
+            background-color: #222;
+            color: #fff;
+            padding: 12px 16px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .portfolio-demo-bar button {
+            margin: 4px 3px 0;
+            padding: 4px 10px;
+            font-size: 12px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            background: #333;
+            color: #fff;
+            cursor: pointer;
+        }
+        .portfolio-demo-bar button:hover {
+            background: #d9381e;
+            border-color: #d9381e;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 포트폴리오 시연용 상태 전환 컨트롤 바 -->
+<div class="portfolio-demo-bar">
+    <div><strong>[Portfolio Demo]</strong> 시간대별 배너 및 선착순 쿠폰 자동 전환 시연</div>
+    <div>
+        <button type="button" onclick="setDemoState('before')">① 오픈 전 (14시 이전)</button>
+        <button type="button" onclick="setDemoState('open')">② 오픈 중 (14시 이후·클릭 테스트)</button>
+        <button type="button" onclick="setDemoState('soldout')">③ 선착순 마감 / 종료</button>
+    </div>
+</div>
+
+<!-- 비앤씨마켓 크리스마스 크림치즈 쿠폰 상세페이지 -->
+<div id="bnc-xmas-detail-wrap" style="width: 100%; max-width: 1000px; margin: 0 auto; font-size: 0; line-height: 0; background: #fff;">
+
+    <!-- [1번 이미지] 상단 메인 -->
+    <img src="./santa_1.png" alt="비앤씨 산타의 선물" style="width: 100%; max-width: 100%; height: auto; display: block; border: 0; margin: 0; padding: 0;">
+
+    <!-- [2번 이미지 자리] 오픈 전 (santa_2_b) / 오픈 중 (santa_2_a) / 소진 및 종료 후 (santa_2_c) -->
+    <a id="bnc-xmas-coupon-link" href="javascript:void(0);" style="display: block; cursor: pointer; text-decoration: none; border: 0; margin: 0; padding: 0;">
+        <img id="bnc-xmas-coupon-img" src="./santa_2_a.png" alt="아머랜드 크림치즈 100% 쿠폰 다운로드" style="width: 100%; max-width: 100%; height: auto; display: block; border: 0; margin: 0; padding: 0;">
+    </a>
+
+    <!-- [3번 이미지] 중간 안내 -->
+    <img src="./santa_3.png" alt="쿠폰 사용 방법 및 안내" style="width: 100%; max-width: 100%; height: auto; display: block; border: 0; margin: 0; padding: 0;">
+
+    <!-- [4번 이미지] 하단 상품 보러가기 링크 연결 -->
+    <a href="https://www.bncmarket.com/shop/shopdetail.html?branduid=49236" target="_blank" rel="noopener noreferrer" style="display: block; cursor: pointer; text-decoration: none; border: 0; margin: 0; padding: 0;">
+        <img src="./santa_4.png" alt="아머랜드 크림치즈 상품 보러가기" style="width: 100%; max-width: 100%; height: auto; display: block; border: 0; margin: 0; padding: 0;">
+    </a>
+
+</div>
+
+<script>
+(function() {
+    // 2번 영역 상태별 이미지 경로 (깃허브 저장소 내 동일 폴더 기준)
+    var imgBefore14 = "./santa_2_b.png"; // 오픈 전 (2시에 만나요)
+    var imgAfter14  = "./santa_2_a.png"; // 14시 이후 (쿠폰 다운로드 활성)
+    var imgSoldOut  = "./santa_2_c.png"; // 선착순 마감 및 이벤트 종료 후 (소진완료)
+
+    // 날짜별 쿠폰 매핑 구조 (보안을 위해 실제 쿠폰 파라미터는 더미 값으로 치환)
+    var couponLinks = {
+        "2026-12-09": "/shop/down_coupon.html?couponnum=DEMO_DAY01",
+        "2026-12-10": "/shop/down_coupon.html?couponnum=DEMO_DAY02",
+        "2026-12-11": "/shop/down_coupon.html?couponnum=DEMO_DAY03",
+        "2026-12-12": "/shop/down_coupon.html?couponnum=DEMO_DAY04",
+        "2026-12-13": "/shop/down_coupon.html?couponnum=DEMO_DAY05",
+        "2026-12-14": "/shop/down_coupon.html?couponnum=DEMO_DAY06",
+        "2026-12-15": "/shop/down_coupon.html?couponnum=DEMO_DAY07",
+        "2026-12-16": "/shop/down_coupon.html?couponnum=DEMO_DAY08",
+        "2026-12-17": "/shop/down_coupon.html?couponnum=DEMO_DAY09",
+        "2026-12-18": "/shop/down_coupon.html?couponnum=DEMO_DAY10",
+        "2026-12-19": "/shop/down_coupon.html?couponnum=DEMO_DAY11",
+        "2026-12-20": "/shop/down_coupon.html?couponnum=DEMO_DAY12",
+        "2026-12-21": "/shop/down_coupon.html?couponnum=DEMO_DAY13",
+        "2026-12-22": "/shop/down_coupon.html?couponnum=DEMO_DAY14"
+    };
+
+    var linkEl = document.getElementById("bnc-xmas-coupon-link");
+    var imgEl = document.getElementById("bnc-xmas-coupon-img");
+    var clickCount = 0;
+
+    // 상태 전환 함수 (포트폴리오 데모 및 실운영 로직 통합)
+    window.setDemoState = function(state) {
+        if (state === "before") {
+            imgEl.src = imgBefore14;
+            linkEl.onclick = function(e) {
+                e.preventDefault();
+                alert("이벤트 기간(12.09 ~ 12.22) 매일 오후 2시(14:00)부터 선착순 다운로드 가능합니다.");
+            };
+        } else if (state === "soldout") {
+            imgEl.src = imgSoldOut;
+            linkEl.onclick = function(e) {
+                e.preventDefault();
+                alert("선착순 마감되었습니다. 참여해주셔서 감사합니다.");
+            };
+        } else {
+            // 기본값: 오픈 중 (14:00 ~ 23:59)
+            clickCount = 0;
+            imgEl.src = imgAfter14;
+            linkEl.onclick = function(e) {
+                e.preventDefault();
+                clickCount++;
+                if (clickCount === 1) {
+                    alert("[포트폴리오 데모] 선착순 100% 쿠폰이 발급되었습니다!\n(한 번 더 클릭하시면 선착순 마감 자동 전환 상태를 확인하실 수 있습니다.)");
+                } else {
+                    alert("선착순 마감되었습니다. 참여해주셔서 감사합니다.");
+                    setDemoState("soldout");
+                }
+            };
+        }
+    };
+
+    // 초기 진입 시 면접관이 바로 쿠폰 클릭을 테스트할 수 있도록 '오픈 중' 상태로 시작
+    setDemoState("open");
+})();
+</script>
+
+</body>
+</html>
