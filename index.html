@@ -3,139 +3,224 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>[포트폴리오 데모] 비앤씨마켓 크리스마스 크림치즈 선착순 쿠폰 프로모션</title>
+    <title>비앤씨마켓 산타의 선물 - 아머랜드 크림치즈 100% 쿠폰 이벤트</title>
     <style>
-        body {
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
             margin: 0;
             padding: 0;
-            background-color: #f8f9fa;
-            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
-        }
-        /* 포트폴리오 상단 안내 바 (면접관 테스트용 컨트롤) */
-        .portfolio-demo-bar {
-            background-color: #222;
-            color: #fff;
-            padding: 12px 16px;
-            text-align: center;
-            font-size: 13px;
-            line-height: 1.5;
-            position: sticky;
-            top: 0;
-            z-index: 999;
-        }
-        .portfolio-demo-bar button {
-            margin: 4px 3px 0;
-            padding: 4px 10px;
-            font-size: 12px;
-            border: 1px solid #555;
-            border-radius: 4px;
-            background: #333;
-            color: #fff;
-            cursor: pointer;
-        }
-        .portfolio-demo-bar button:hover {
-            background: #d9381e;
-            border-color: #d9381e;
+            background-color: #ffffff;
         }
     </style>
 </head>
 <body>
 
-<!-- 포트폴리오 시연용 상태 전환 컨트롤 바 -->
-<div class="portfolio-demo-bar">
-    <div><strong>[Portfolio Demo]</strong> 시간대별 배너 및 선착순 쿠폰 자동 전환 시연</div>
-    <div>
-        <button type="button" onclick="setDemoState('before')">① 오픈 전 (14시 이전)</button>
-        <button type="button" onclick="setDemoState('open')">② 오픈 중 (14시 이후·클릭 테스트)</button>
-        <button type="button" onclick="setDemoState('soldout')">③ 선착순 마감 / 종료</button>
+    <!-- 비앤씨마켓 크리스마스 크림치즈 쿠폰 상세페이지 (GitHub용: 12.09 ~ 12.22 / 14시·19시 2회 오픈) -->
+    <div id="bnc-xmas-detail-wrap" style="width: 100%; max-width: 1000px; margin: 0 auto; font-size: 0; line-height: 0;">
+
+        <!-- [1번 이미지] 상단 메인 -->
+        <img src="./santa_1.png" alt="비앤씨 산타의 선물" style="width: 100%; max-width: 100%; height: auto; display: block; border: 0; margin: 0; padding: 0;">
+
+        <!-- [2번 이미지 자리] 14시 전(santa_2_b) / 오픈 중(santa_2_a) / 소진 및 종료 후(santa_2_c) / 19시 전(santa_2_d) -->
+        <a id="bnc-xmas-coupon-link" href="javascript:void(0);" style="display: block; cursor: pointer; text-decoration: none; border: 0; margin: 0; padding: 0;">
+            <img id="bnc-xmas-coupon-img" src="./santa_2_b.png" alt="아머랜드 크림치즈 100% 쿠폰 다운로드" style="width: 100%; max-width: 100%; height: auto; display: block; border: 0; margin: 0; padding: 0;">
+        </a>
+
+        <!-- [3번 이미지] 중간 안내 -->
+        <img src="./santa_3.png" alt="쿠폰 사용 방법 및 안내" style="width: 100%; max-width: 100%; height: auto; display: block; border: 0; margin: 0; padding: 0;">
+
+        <!-- [4번 이미지] 하단 상품 보러가기 링크 연결 -->
+        <a href="https://www.bncmarket.com/shop/shopdetail.html?branduid=49236" style="display: block; cursor: pointer; text-decoration: none; border: 0; margin: 0; padding: 0;">
+            <img src="./santa_4.png" alt="아머랜드 크림치즈 상품 보러가기" style="width: 100%; max-width: 100%; height: auto; display: block; border: 0; margin: 0; padding: 0;">
+        </a>
+
     </div>
-</div>
 
-<!-- 비앤씨마켓 크리스마스 크림치즈 쿠폰 상세페이지 -->
-<div id="bnc-xmas-detail-wrap" style="width: 100%; max-width: 1000px; margin: 0 auto; font-size: 0; line-height: 0; background: #fff;">
+    <script>
+    (function() {
+        // 2번 영역 이미지 경로 설정 (GitHub 루트 경로 기준)
+        var imgBefore14 = "./santa_2_b.png"; // 14시 오픈 전 (14시에 만나요)
+        var imgOpen     = "./santa_2_a.png"; // 오픈 중 (쿠폰 다운로드)
+        var imgSoldOut  = "./santa_2_c.png"; // 최종 선착순 마감 및 이벤트 종료 후 (소진완료)
+        var imgBefore19 = "./santa_2_d.png"; // 14시 마감 후 ~ 19시 오픈 전 (19시에 만나요)
 
-    <!-- [1번 이미지] 상단 메인 -->
-    <img src="./santa_1.png" alt="비앤씨 산타의 선물" style="width: 100%; max-width: 100%; height: auto; display: block; border: 0; margin: 0; padding: 0;">
+        // 외부(GitHub 등) 접속 시 비앤씨마켓 도메인 자동 연결
+        var shopDomain = (location.hostname.indexOf("bncmarket.com") !== -1) ? "" : "https://www.bncmarket.com";
 
-    <!-- [2번 이미지 자리] 오픈 전 (santa_2_b) / 오픈 중 (santa_2_a) / 소진 및 종료 후 (santa_2_c) -->
-    <a id="bnc-xmas-coupon-link" href="javascript:void(0);" style="display: block; cursor: pointer; text-decoration: none; border: 0; margin: 0; padding: 0;">
-        <img id="bnc-xmas-coupon-img" src="./santa_2_a.png" alt="아머랜드 크림치즈 100% 쿠폰 다운로드" style="width: 100%; max-width: 100%; height: auto; display: block; border: 0; margin: 0; padding: 0;">
-    </a>
+        // [14시 오픈] 날짜별 쿠폰 다운로드 링크 (2026-12-09 ~ 2026-12-22, 총 14일)
+        var couponLinks14 = {
+            "2026-12-09": shopDomain + "/shop/down_coupon.html?couponnum=TjMzUzFIRlg=",
+            "2026-12-10": shopDomain + "/shop/down_coupon.html?couponnum=RFc2N0ZSVE0=",
+            "2026-12-11": shopDomain + "/shop/down_coupon.html?couponnum=WUY2RFFHQlI=",
+            "2026-12-12": shopDomain + "/shop/down_coupon.html?couponnum=UFQ5VjNQSFg=",
+            "2026-12-13": shopDomain + "/shop/down_coupon.html?couponnum=RUdQMThaN0U=",
+            "2026-12-14": shopDomain + "/shop/down_coupon.html?couponnum=RUhZTUQ2N0E=",
+            "2026-12-15": shopDomain + "/shop/down_coupon.html?couponnum=WUk1TElPVzQ=",
+            "2026-12-16": shopDomain + "/shop/down_coupon.html?couponnum=SjZNUUpNQ0I=",
+            "2026-12-17": shopDomain + "/shop/down_coupon.html?couponnum=T0NUSEhIWFI=",
+            "2026-12-18": shopDomain + "/shop/down_coupon.html?couponnum=UzBUNVEzVkg=",
+            "2026-12-19": shopDomain + "/shop/down_coupon.html?couponnum=SzIxWlNRNk4=",
+            "2026-12-20": shopDomain + "/shop/down_coupon.html?couponnum=VUpDWTdLOEE=",
+            "2026-12-21": shopDomain + "/shop/down_coupon.html?couponnum=RzZaODRZUEQ=",
+            "2026-12-22": shopDomain + "/shop/down_coupon.html?couponnum=VENIQVYyUFk="
+        };
 
-    <!-- [3번 이미지] 중간 안내 -->
-    <img src="./santa_3.png" alt="쿠폰 사용 방법 및 안내" style="width: 100%; max-width: 100%; height: auto; display: block; border: 0; margin: 0; padding: 0;">
+        // [19시 오픈] 날짜별 쿠폰 다운로드 링크 (2026-12-10 ~ 2026-12-22, 총 13일)
+        var couponLinks19 = {
+            "2026-12-10": shopDomain + "/shop/down_coupon.html?couponnum=WDM5MVpGV0M=",
+            "2026-12-11": shopDomain + "/shop/down_coupon.html?couponnum=QVVCWjlaQ0s=",
+            "2026-12-12": shopDomain + "/shop/down_coupon.html?couponnum=TjhaOVFFUDM=",
+            "2026-12-13": shopDomain + "/shop/down_coupon.html?couponnum=T01NWUZQU1U=",
+            "2026-12-14": shopDomain + "/shop/down_coupon.html?couponnum=QjZFNUpXUDk=",
+            "2026-12-15": shopDomain + "/shop/down_coupon.html?couponnum=TVA1VjBCNzk=",
+            "2026-12-16": shopDomain + "/shop/down_coupon.html?couponnum=SlozTTM4QzI=",
+            "2026-12-17": shopDomain + "/shop/down_coupon.html?couponnum=QjdaT1BGM1Q=",
+            "2026-12-18": shopDomain + "/shop/down_coupon.html?couponnum=R1ExNzJaUkI=",
+            "2026-12-19": shopDomain + "/shop/down_coupon.html?couponnum=UVNHR1lHMVU=",
+            "2026-12-20": shopDomain + "/shop/down_coupon.html?couponnum=SkhMUzJINjU=",
+            "2026-12-21": shopDomain + "/shop/down_coupon.html?couponnum=WURFVkY3OU0=",
+            "2026-12-22": shopDomain + "/shop/down_coupon.html?couponnum=TENRM05INUU="
+        };
 
-    <!-- [4번 이미지] 하단 상품 보러가기 링크 연결 -->
-    <a href="https://www.bncmarket.com/shop/shopdetail.html?branduid=49236" target="_blank" rel="noopener noreferrer" style="display: block; cursor: pointer; text-decoration: none; border: 0; margin: 0; padding: 0;">
-        <img src="./santa_4.png" alt="아머랜드 크림치즈 상품 보러가기" style="width: 100%; max-width: 100%; height: auto; display: block; border: 0; margin: 0; padding: 0;">
-    </a>
+        // 한국 표준시(KST) 기준 현재 날짜 및 시간 계산
+        var now = new Date();
+        var utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        var kst = new Date(utc + (9 * 3600000));
 
-</div>
+        var year = kst.getFullYear();
+        var month = ("0" + (kst.getMonth() + 1)).slice(-2);
+        var day = ("0" + kst.getDate()).slice(-2);
+        var hour = kst.getHours();
 
-<script>
-(function() {
-    // 2번 영역 상태별 이미지 경로 (깃허브 저장소 내 동일 폴더 기준)
-    var imgBefore14 = "./santa_2_b.png"; // 오픈 전 (2시에 만나요)
-    var imgAfter14  = "./santa_2_a.png"; // 14시 이후 (쿠폰 다운로드 활성)
-    var imgSoldOut  = "./santa_2_c.png"; // 선착순 마감 및 이벤트 종료 후 (소진완료)
+        var todayKey = year + "-" + month + "-" + day;
+        var linkEl = document.getElementById("bnc-xmas-coupon-link");
+        var imgEl = document.getElementById("bnc-xmas-coupon-img");
 
-    // 날짜별 쿠폰 매핑 구조 (보안을 위해 실제 쿠폰 파라미터는 더미 값으로 치환)
-    var couponLinks = {
-        "2026-12-09": "/shop/down_coupon.html?couponnum=DEMO_DAY01",
-        "2026-12-10": "/shop/down_coupon.html?couponnum=DEMO_DAY02",
-        "2026-12-11": "/shop/down_coupon.html?couponnum=DEMO_DAY03",
-        "2026-12-12": "/shop/down_coupon.html?couponnum=DEMO_DAY04",
-        "2026-12-13": "/shop/down_coupon.html?couponnum=DEMO_DAY05",
-        "2026-12-14": "/shop/down_coupon.html?couponnum=DEMO_DAY06",
-        "2026-12-15": "/shop/down_coupon.html?couponnum=DEMO_DAY07",
-        "2026-12-16": "/shop/down_coupon.html?couponnum=DEMO_DAY08",
-        "2026-12-17": "/shop/down_coupon.html?couponnum=DEMO_DAY09",
-        "2026-12-18": "/shop/down_coupon.html?couponnum=DEMO_DAY10",
-        "2026-12-19": "/shop/down_coupon.html?couponnum=DEMO_DAY11",
-        "2026-12-20": "/shop/down_coupon.html?couponnum=DEMO_DAY12",
-        "2026-12-21": "/shop/down_coupon.html?couponnum=DEMO_DAY13",
-        "2026-12-22": "/shop/down_coupon.html?couponnum=DEMO_DAY14"
-    };
+        // 1차(14시) 마감 상태 전환 함수
+        function applyRound1SoldOutState(storageKey, isTwoRoundDay) {
+            if (isTwoRoundDay) {
+                imgEl.src = imgBefore19;
+                linkEl.href = "javascript:alert('14시 선착순이 마감되었습니다. 오후 7시(19:00)에 2차 오픈됩니다!');";
+            } else {
+                imgEl.src = imgSoldOut;
+                linkEl.href = "javascript:alert('선착순 마감되었습니다. 참여해주셔서 감사합니다.');";
+            }
+            linkEl.onclick = null;
+            try {
+                localStorage.setItem(storageKey, "Y");
+            } catch (e) {}
+        }
 
-    var linkEl = document.getElementById("bnc-xmas-coupon-link");
-    var imgEl = document.getElementById("bnc-xmas-coupon-img");
-    var clickCount = 0;
-
-    // 상태 전환 함수 (포트폴리오 데모 및 실운영 로직 통합)
-    window.setDemoState = function(state) {
-        if (state === "before") {
-            imgEl.src = imgBefore14;
-            linkEl.onclick = function(e) {
-                e.preventDefault();
-                alert("이벤트 기간(12.09 ~ 12.22) 매일 오후 2시(14:00)부터 선착순 다운로드 가능합니다.");
-            };
-        } else if (state === "soldout") {
+        // 2차(19시) 최종 마감 상태 전환 함수
+        function applyFinalSoldOutState(storageKey) {
             imgEl.src = imgSoldOut;
+            linkEl.href = "javascript:alert('금일 선착순이 모두 마감되었습니다. 참여해주셔서 감사합니다.');";
+            linkEl.onclick = null;
+            try {
+                localStorage.setItem(storageKey, "Y");
+            } catch (e) {}
+        }
+
+        // 쿠폰 다운로드 요청 바인딩 공통 함수
+        function bindCouponDownload(targetUrl, onSoldOutCallback) {
+            imgEl.src = imgOpen;
+            linkEl.href = targetUrl;
+
+            // 외부 도메인(GitHub)일 경우 CORS 제약 방지를 위해 직접 이동 처리
+            if (shopDomain !== "") {
+                linkEl.onclick = null;
+                return;
+            }
+
+            var isRequesting = false;
             linkEl.onclick = function(e) {
+                if (!window.fetch) return true;
                 e.preventDefault();
-                alert("선착순 마감되었습니다. 참여해주셔서 감사합니다.");
-            };
-        } else {
-            // 기본값: 오픈 중 (14:00 ~ 23:59)
-            clickCount = 0;
-            imgEl.src = imgAfter14;
-            linkEl.onclick = function(e) {
-                e.preventDefault();
-                clickCount++;
-                if (clickCount === 1) {
-                    alert("[포트폴리오 데모] 선착순 100% 쿠폰이 발급되었습니다!\n(한 번 더 클릭하시면 선착순 마감 자동 전환 상태를 확인하실 수 있습니다.)");
-                } else {
-                    alert("선착순 마감되었습니다. 참여해주셔서 감사합니다.");
-                    setDemoState("soldout");
-                }
+                if (isRequesting) return;
+                isRequesting = true;
+
+                fetch(targetUrl, { credentials: "same-origin" })
+                    .then(function(res) { return res.text(); })
+                    .then(function(htmlText) {
+                        isRequesting = false;
+
+                        var alertMatch = htmlText.match(/alert\s*\(\s*['"]([^'"]+)['"]\s*\)/);
+                        var serverMsg = alertMatch ? alertMatch[1] : "";
+
+                        if (serverMsg) {
+                            alert(serverMsg);
+                            if (serverMsg.indexOf("선착순 마감") !== -1) {
+                                onSoldOutCallback();
+                            }
+                        } else {
+                            location.href = targetUrl;
+                        }
+                    })
+                    .catch(function() {
+                        isRequesting = false;
+                        location.href = targetUrl;
+                    });
             };
         }
-    };
 
-    // 초기 진입 시 면접관이 바로 쿠폰 클릭을 테스트할 수 있도록 '오픈 중' 상태로 시작
-    setDemoState("open");
-})();
-</script>
+        if (todayKey < "2026-12-09") {
+            imgEl.src = imgBefore14;
+            linkEl.href = "javascript:alert('이벤트 기간(12.09 ~ 12.22) 매일 오후 2시(14:00), 오후 7시(19:00) 선착순 다운로드 가능합니다.');";
+        } else if (todayKey > "2026-12-22") {
+            imgEl.src = imgSoldOut;
+            linkEl.href = "javascript:alert('이벤트가 종료되었습니다. 참여해주셔서 감사합니다.');";
+        } else if (todayKey === "2026-12-09") {
+            var storageKey09 = "bnc_xmas_soldout_2026-12-09_14";
+            if (hour >= 14) {
+                var isSoldOut09 = false;
+                try { isSoldOut09 = (localStorage.getItem(storageKey09) === "Y"); } catch (e) {}
+
+                if (isSoldOut09) {
+                    applyRound1SoldOutState(storageKey09, false);
+                } else {
+                    bindCouponDownload(couponLinks14[todayKey], function() {
+                        applyRound1SoldOutState(storageKey09, false);
+                    });
+                }
+            } else {
+                imgEl.src = imgBefore14;
+                linkEl.href = "javascript:alert('오후 2시(14:00)부터 선착순 다운로드 가능합니다.');";
+            }
+        } else {
+            var storageKey14 = "bnc_xmas_soldout_" + todayKey + "_14";
+            var storageKey19 = "bnc_xmas_soldout_" + todayKey + "_19";
+
+            if (hour < 14) {
+                imgEl.src = imgBefore14;
+                linkEl.href = "javascript:alert('매일 오후 2시(14:00), 오후 7시(19:00) 선착순 다운로드 가능합니다.');";
+            } else if (hour >= 14 && hour < 19) {
+                var isSoldOut14 = false;
+                try { isSoldOut14 = (localStorage.getItem(storageKey14) === "Y"); } catch (e) {}
+
+                if (isSoldOut14) {
+                    applyRound1SoldOutState(storageKey14, true);
+                } else {
+                    bindCouponDownload(couponLinks14[todayKey], function() {
+                        applyRound1SoldOutState(storageKey14, true);
+                    });
+                }
+            } else {
+                var isSoldOut19 = false;
+                try { isSoldOut19 = (localStorage.getItem(storageKey19) === "Y"); } catch (e) {}
+
+                if (isSoldOut19) {
+                    applyFinalSoldOutState(storageKey19);
+                } else {
+                    bindCouponDownload(couponLinks19[todayKey], function() {
+                        applyFinalSoldOutState(storageKey19);
+                    });
+                }
+            }
+        }
+    })();
+    </script>
 
 </body>
 </html>
